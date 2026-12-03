@@ -1,23 +1,22 @@
 # =============================================================================
 # jour_1_atelier_3_viame.R : lire et contrôler un export VIAME
 # =============================================================================
-# Script à compléter de l'exercice du jour 1, bloc 3 (objectif 2). Le script :
-#   1. lit les exports VIAME de FishTrack23 ;
-#   2. les contrôle avec validate_viame() ;
-#   3. justifie en commentaire ce qu'on garde, retire ou signale.
-# C'est la trace de l'objectif 2, à déposer dans la boîte kDrive IACV.
+# Script à compléter : lire les exports, les contrôler avec
+# validate_viame(), puis justifier en commentaire ce qu'on garde, retire ou
+# signale. Trace de l'objectif 2 de la formation (import et anomalies).
 #
-# Données : l'extrait de FishTrack23 fourni avec seal, un CSV par vidéo
-# (13 vidéos). Dawkins et al., WACV 2024, CC BY 4.0.
+# Données : la copie locale de FishTrack23, faite par
+# jour_1_atelier_1_organiser.R (à lancer d'abord). Dawkins et al.,
+# WACV 2024, CC BY 4.0.
 # =============================================================================
 
 library(tidyverse)
 library(seal)
+library(here)
 
-# ---- 1. Les fichiers ---------------------------------------------------------
-# Un CSV par vidéo, dans un dossier par vidéo. On garde les 13 : contrôler un
-# export ne dépend pas du split.
-data_dir <- system.file("extdata", "fishtrack23", package = "seal")
+# ---- 1. Lecture --------------------------------------------------------------
+data_dir <- here("data", "fishtrack23")
+
 csv_files <- list.files(
   data_dir,
   pattern = "\\.csv$",
@@ -26,99 +25,75 @@ csv_files <- list.files(
 )
 length(csv_files)
 
-# ---- 2. Lecture --------------------------------------------------------------
 x <- read_viame_csv(csv_files)
 
-# Une ligne par fichier : lignes lues, lignes #, détections.
+# summary et problems.
 # <Votre code ici>
 
-# Lignes rejetées à la lecture (nombre de champs, champ non numérique,
-# image_id inattendu).
+# La forme des image_id, puis les longueurs manquantes.
 # <Votre code ici>
 
-# La forme des image_id : colonne id_form des détections.
+# ---- 2. Contrôle -------------------------------------------------------------
+# v : le contrôle, sans liste d'espèces (pas de labels.txt). Puis le rapport
+# et ses règles de niveau erreur.
 # <Votre code ici>
 
+# Pour un prochain export, que faire des erreurs ?
+# <Votre code ici>
+
+# ---- 3. Les tracks d'une seule frame -----------------------------------------
+# single : les tracks signalés. Puis leurs boîtes, et la dernière frame
+# annotée de leur vidéo. Les images font 1920 x 1080 pixels.
+# <Votre code ici>
+
+# Leurs boîtes dans le cadre de l'image. L'axe vertical est inversé : dans
+# une image, l'origine est en haut à gauche.
 x$detections |>
-  select(video, track_id, frame_id, timestamp_us, species, confidence)
-
-# length_cm vaut -1 dans le CSV quand la longueur n'est pas mesurée : c'est
-# une valeur manquante, lue NA.
-# Combien de longueurs manquantes ?
-# <Votre code ici>
-
-# Les paires espèce/score en format long : une ligne par paire.
-x$pairs
-
-# ---- 3. Validation -----------------------------------------------------------
-# Pas de labels.txt pour FishTrack23 : la règle unknown_species n'est pas
-# vérifiée (n = NA dans le rapport).
-# v : le contrôle de x avec validate_viame().
-# <Votre code ici>
-
-# Une ligne par règle, avec le nombre d'éléments signalés.
-# <Votre code ici>
-
-# ---- 4. Les erreurs ----------------------------------------------------------
-# Les règles de niveau erreur.
-# <Votre code ici>
-
-# Et si le prochain export avait des erreurs ?
-# Boîte sans surface, puis lignes en double : garder, retirer ou signaler, et
-# pourquoi.
-# <Votre code ici>
-
-# ---- 5. Les tracks d'une seule image -----------------------------------------
-# single : les lignes de v$details de la règle single_frame_track.
-# <Votre code ici>
-
-# Leurs boîtes. Les images font 1920 × 1080 pixels.
-# <Votre code ici>
-
-# La dernière frame annotée de la vidéo.
-# <Votre code ici>
+  semi_join(single, by = c("video", "track_id")) |>
+  ggplot() +
+  # Le cadre de l'image, 1920 x 1080 pixels
+  annotate(
+    "rect",
+    xmin = 0,
+    xmax = 1920,
+    ymin = 0,
+    ymax = 1080,
+    fill = NA,
+    colour = "grey50"
+  ) +
+  geom_rect(
+    aes(
+      xmin = bb_left,
+      xmax = bb_right,
+      ymin = bb_top,
+      ymax = bb_bottom,
+      colour = factor(track_id)
+    ),
+    fill = NA
+  ) +
+  # L'origine des coordonnées est en haut à gauche de l'image
+  scale_y_reverse() +
+  coord_fixed() +
+  labs(x = "x (pixels)", y = "y (pixels)", colour = "track_id")
 
 # Ces tracks : les garder, les retirer ou les signaler ? Pourquoi ?
 # <Votre code ici>
 
-# ---- 6. Les coordonnées négatives --------------------------------------------
-# neg : les détections signalées par la règle out_of_image.
-# <Votre code ici>
-
-# Quel bord, et de combien ? Une ligne peut dépasser à gauche et en haut.
-# <Votre code ici>
-
-# Dans quelles vidéos ?
-# <Votre code ici>
-
-# Extension.
-# Ce que la règle ne voit pas : le CSV ne donne pas la taille de l'image,
-# donc un dépassement à droite ou en bas passe inaperçu. Ici, on la connaît.
-# Combien de boîtes dépassent à droite, puis en bas ?
+# ---- 4. Les coordonnées négatives --------------------------------------------
+# neg : les détections signalées par out_of_image. Puis le bord dépassé, la
+# coordonnée la plus basse, et le nombre par vidéo.
 # <Votre code ici>
 
 # Ces lignes : les garder, les retirer ou les signaler ? Pourquoi ?
 # <Votre code ici>
 
-# Extension : lire le code de la règle dans seal.
-# seal:::check_out_of_image
+# Pour aller plus loin : les dépassements à droite et en bas, que la règle ne
+# voit pas. Code de la règle : seal:::check_out_of_image
+# <Votre code ici>
 
-# ---- 7. Bilan ----------------------------------------------------------------
+# ---- 5. Bilan ----------------------------------------------------------------
 # Ce qui est retiré, gardé et signalé.
 # <Votre code ici>
-#
-# Points à discuter :
-# - Clé de track : les track_id présents dans plusieurs vidéos.
-# <Votre code ici>
-# - Tracks d'une seule image dans des dossiers par station : anomalie, ou
-#   façon d'annoter (une seule boîte par poisson) ?
-# - Images présentes dans deux dossiers : la même image peut finir dans deux
-#   jeux du split.
-# - Forme « temps » (00:00:12.200000) dans FishTrack23 contre forme « image »
-#   (frame000001.jpg) dans vos exports : le nom de la vidéo vient alors du
-#   nom du fichier ou du dossier.
 
-# ---- 8. Sur votre export -----------------------------------------------------
-# Même script : remplacer data_dir dans la section 1 par le dossier d'un de
-# vos exports, puis tout relancer. Sections 5 et 6 : adapter la taille des
-# images et les commentaires à ce que vous trouvez.
+# Les track_id présents dans plusieurs vidéos.
+# <Votre code ici>

@@ -1,5 +1,6 @@
 # =============================================================================
 # jour_2_atelier_2_troncature.R : tronquer le train, écrire les listes VIAME
+# À rendre : une fois complété, déposez ce script dans la boîte kDrive IACV.
 # =============================================================================
 # Script à compléter : troncature par image du train du split par station,
 # puis ses listes pour viame train. Avec le script du split, trace de

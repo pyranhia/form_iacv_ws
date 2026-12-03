@@ -1,5 +1,6 @@
 # =============================================================================
 # jour_2_atelier_4_mlflow_runs.R : enregistrer et comparer deux entraînements
+# À rendre : une fois complété, déposez ce script dans la boîte kDrive IACV.
 # =============================================================================
 # Script à compléter : préparer ce qu'on enregistre (empreinte, splits
 # réduits, sorties), enregistrer les deux runs de référence dans MLflow, puis

@@ -1,5 +1,6 @@
 # =============================================================================
 # jour_2_atelier_1_split.R : construire un split robuste
+# À rendre : une fois complété, déposez ce script dans la boîte kDrive IACV.
 # =============================================================================
 # Script à compléter : split par station et split emboîté, par listes
 # imposées, puis vérification qu'aucun groupe n'est dans deux jeux. Avec le

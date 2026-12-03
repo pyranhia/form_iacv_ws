@@ -1,5 +1,6 @@
 # =============================================================================
 # jour_1_atelier_2_metadata.R : inventaire et contrôle des métadonnées
+# À rendre : une fois complété, déposez ce script dans la boîte kDrive IACV.
 # =============================================================================
 # Script à compléter : lister les fichiers, repérer ceux à qui il manque une
 # métadonnée indispensable, et dire quoi corriger dans la table. Trace de

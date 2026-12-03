@@ -81,9 +81,18 @@ x$detections |>
 # <Votre code ici>
 
 # ---- 4. Les coordonnées négatives --------------------------------------------
-# neg : les détections signalées par out_of_image. Puis le bord dépassé, la
-# coordonnée la plus basse, et le nombre par vidéo.
+# neg : les détections signalées par out_of_image.
 # <Votre code ici>
+
+neg |>
+  summarise(
+    left = sum(bb_left < 0),
+    top = sum(bb_top < 0),
+    min_coord = min(bb_left, bb_top)
+  )
+
+neg |>
+  count(video)
 
 # Ces lignes : les garder, les retirer ou les signaler ? Pourquoi ?
 # <Votre code ici>

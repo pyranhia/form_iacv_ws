@@ -164,5 +164,5 @@ runs |>
 
 # ---- 8. Bilan ----------------------------------------------------------------
 # Ce qui va en paramètre, en métrique, en tag et en artefact, et comment le
-# script évite les doublons.
+# script n'enregistre pas deux fois le même run.
 # <Votre code ici>

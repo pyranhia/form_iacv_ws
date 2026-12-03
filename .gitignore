@@ -1,0 +1,13 @@
+runs_reference/*/trained_model.zip
+
+# MLflow, si le serveur est lancé depuis ce dossier
+mlflow.db
+mlartifacts/
+
+# Variables personnelles (MLflow, proxy) : à garder dans le .Renviron de
+# l'utilisateur, pas dans celui du projet
+.Renviron
+
+# RStudio
+.Rproj.user/
+.Rhistory

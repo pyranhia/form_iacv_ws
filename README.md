@@ -1,0 +1,83 @@
+# Formation IA et vision par ordinateur avancée
+
+Dépôt des participants de la formation **IA et vision par ordinateur avancée** proposée par [Pyranhia](https://pyranhia.eu).
+
+Il contient les scripts des mises en pratique, à compléter au fil des deux jours.
+
+## Contenu
+
+```
+form_iacv_ws/
+├── check_setup.R                        # Vérification du poste avant la formation
+├── jour_1_atelier_1_organiser.R         # Table de métadonnées, jointure
+├── jour_1_atelier_2_metadata.R          # Inventaire et contrôle des métadonnées
+├── jour_1_atelier_3_viame.R             # Lire et contrôler un export VIAME
+├── jour_1_atelier_4_fuite.R             # Fuite de données, unité du split
+├── jour_2_atelier_1_split.R             # Construire un split robuste
+├── jour_2_atelier_2_troncature.R        # Troncature du train, listes VIAME
+├── jour_2_atelier_3_mlflow.R            # MLflow, principes
+├── jour_2_atelier_4_mlflow_runs.R       # Enregistrer et comparer deux entraînements
+├── jour_2_atelier_5_bout_en_bout.R      # De bout en bout sur votre export
+├── runs_reference/                      # Entraînements de référence du jour 2
+└── renv.lock                            # Versions des packages (reproductibilité)
+```
+
+Les scripts sont pré-remplis avec des sections `<Votre code ici>` à compléter. Le dernier, `jour_2_atelier_5_bout_en_bout.R`, s'écrit entièrement à partir des précédents.
+
+## Utilisation
+
+La formation se déroule sur vos postes, avec R, RStudio, uv et MLflow installés comme indiqué dans les prérequis techniques.
+
+1. Clonez ce dépôt :
+
+```bash
+git clone https://github.com/pyranhia/form_iacv_ws.git
+```
+
+2. Ouvrez le projet `form_iacv_ws.Rproj` pour activer l'environnement `renv`.
+3. Installez le package `seal` avec `pak` :
+
+```r
+install.packages("pak")
+pak::pak("pyranhia/seal")
+```
+
+4. Restaurez les autres packages :
+
+```r
+renv::restore()
+```
+
+5. Lancez `check_setup.R` (bouton *Source*) : chaque vérification doit afficher `[OK]`. Sinon, suivez le « Que faire » affiché.
+
+## MLflow
+
+Les scripts du jour 2 enregistrent des runs sur un serveur MLflow lancé sur votre poste.
+
+- Dans un terminal à part, placez-vous dans un dossier dédié, hors de ce dépôt (par exemple `Documents/mlflow_iacv`), puis lancez :
+
+```bash
+mlflow server --port 5001 --workers 1
+```
+
+- Laissez ce terminal ouvert. Relancez toujours le serveur depuis ce même dossier : il y enregistre les runs.
+- Votre fichier `.Renviron` personnel (`file.edit("~/.Renviron")`) contient la ligne `MLFLOW_TRACKING_URI=http://127.0.0.1:5001`, et les deux lignes `MLFLOW_BIN` et `MLFLOW_PYTHON_BIN` données par `check_setup.R`. N'ajoutez pas de `.Renviron` dans ce dépôt : il masquerait le vôtre.
+
+## Entraînements de référence
+
+Le bloc 4 du jour 2 utilise deux entraînements de VIAME déjà faits. Les fichiers `trained_model.zip` sont trop lourds pour git : leur téléchargement est décrit dans [runs_reference/README.md](runs_reference/README.md).
+
+## Données
+
+Les exercices utilisent un extrait de FishTrack23, fourni avec `seal` : Dawkins et al., WACV 2024, licence CC BY 4.0.
+
+## Ressources associées
+
+- [seal](https://github.com/pyranhia/seal) : package R de la formation
+- Contact : [contact@pyranhia.eu](mailto:contact@pyranhia.eu)
+
+## Licence
+
+Le code de ce dépôt est distribué sous licence [MIT](LICENSE.md).
+
+© 2026 Pyranhia, Thelma Panaïotis

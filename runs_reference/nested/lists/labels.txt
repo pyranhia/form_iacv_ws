@@ -1,0 +1,10 @@
+engraulis_encrasicolus
+epinephelus_morio
+holacanthus_bermudensis
+lutjanus_campechanus
+micropterus_salmoides
+mycteroperca_phenax
+non_fish_animal
+pagrus_pagrus
+sardina_pilchardus
+trachurus_trachurus

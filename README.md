@@ -35,25 +35,19 @@ git clone https://github.com/pyranhia/form_iacv_ws.git
 ```
 
 2. Ouvrez le projet `form_iacv_ws.Rproj` pour activer l'environnement `renv`.
-3. Installez `pak`, en lançant les commandes une par une. Si `renv` demande « Do you want to proceed? », répondez `Y` :
-
-```r
-install.packages("pak")
-```
-
-4. Installez le package `seal` :
-
-```r
-pak::pak("pyranhia/seal")
-```
-
-5. Restaurez les autres packages :
+3. Installez les packages, aux versions fixées pour la formation. Si `renv` demande « Do you want to proceed? », répondez `Y` :
 
 ```r
 renv::restore()
 ```
 
-6. Lancez `check_setup.R` (bouton *Source*) : chaque vérification doit afficher `[OK]`. Sinon, suivez le « Que faire » affiché.
+4. Installez le package `seal`. Un message sur des « GitHub authentication credentials » peut s'afficher : il n'empêche pas l'installation, ignorez-le.
+
+```r
+renv::install("pyranhia/seal")
+```
+
+5. Lancez `check_setup.R` (bouton *Source*) : chaque vérification doit afficher `[OK]`. Sinon, suivez le « Que faire » affiché.
 
 ## MLflow
 

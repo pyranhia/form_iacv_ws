@@ -63,6 +63,14 @@ csv_files <- list.files(
 x <- read_viame_csv(csv_files)
 det <- x$detections
 
+# Une faute de frappe dans la table : un b minuscule
+meta_typo <- meta |>
+  mutate(video = str_replace(video, "SpiderBlocks1", "Spiderblocks1"))
+
+det |>
+  left_join(meta_typo, by = "video") |>
+  count(station)
+
 # ---- 5. La jointure, à la main -----------------------------------------------
 # Vidéos des détections sans ligne dans la table.
 # <Votre code ici>

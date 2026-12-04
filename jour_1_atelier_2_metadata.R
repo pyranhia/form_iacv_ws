@@ -7,7 +7,7 @@
 # l'objectif 1 de la formation (inventaire et métadonnées).
 #
 # Données : la copie locale de FishTrack23, faite par
-# jour_1_atelier_1_organiser.R (à lancer d'abord), et la table de
+# jour_1_atelier_1_organiser.R (déjà lancé), et la table de
 # métadonnées tenue à la main, fournie avec seal. Dawkins et al., WACV 2024, CC BY 4.0.
 # =============================================================================
 

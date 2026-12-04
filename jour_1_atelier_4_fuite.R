@@ -7,7 +7,7 @@
 # l'unité du split.
 #
 # Données : l'extrait de FishTrack23 fourni avec seal, et la table de
-# métadonnées écrite par jour_1_atelier_1_organiser.R (à lancer d'abord).
+# métadonnées écrite par jour_1_atelier_1_organiser.R (déjà lancé).
 # Dawkins et al., WACV 2024, CC BY 4.0.
 # =============================================================================
 
@@ -36,6 +36,13 @@ meta <- read_csv(
 )
 
 det <- join_metadata(x$detections, meta)
+
+# Les détections par espèce, colorées par bateau
+det |>
+  count(vessel, species) |>
+  ggplot(aes(x = n, y = fct_reorder(species, n, .fun = sum), fill = vessel)) +
+  geom_col() +
+  labs(x = "Nombre de détections", y = NULL, fill = "Bateau")
 
 # ---- 2. Un split naïf par détection, à la main -------------------------------
 # 20 % des détections en test, avec le même tirage que measure_leakage().

@@ -7,7 +7,7 @@
 # signale. Trace de l'objectif 2 de la formation (import et anomalies).
 #
 # Données : la copie locale de FishTrack23, faite par
-# jour_1_atelier_1_organiser.R (à lancer d'abord). Dawkins et al.,
+# jour_1_atelier_1_organiser.R (déjà lancé). Dawkins et al.,
 # WACV 2024, CC BY 4.0.
 # =============================================================================
 

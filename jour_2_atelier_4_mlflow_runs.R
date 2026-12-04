@@ -1,10 +1,9 @@
 # =============================================================================
 # jour_2_atelier_4_mlflow_runs.R : enregistrer et comparer deux entraînements
-# À rendre : une fois complété, déposez ce script dans la boîte kDrive IACV.
 # =============================================================================
 # Script à compléter : préparer ce qu'on enregistre (empreinte, splits
 # réduits, sorties), enregistrer les deux runs de référence dans MLflow, puis
-# les comparer. Trace de l'objectif 4 de la formation (MLflow).
+# les comparer. Travaille l'objectif 4 de la formation (MLflow).
 #
 # Données : l'extrait de FishTrack23 copié dans data/ au jour 1, la table de
 # métadonnées du jour 1, et les sorties des deux entraînements de référence

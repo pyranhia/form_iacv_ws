@@ -1,10 +1,9 @@
 # =============================================================================
 # jour_1_atelier_3_viame.R : lire et contrôler un export VIAME
-# À rendre : une fois complété, déposez ce script dans la boîte kDrive IACV.
 # =============================================================================
 # Script à compléter : lire les exports, les contrôler avec
 # validate_viame(), puis justifier en commentaire ce qu'on garde, retire ou
-# signale. Trace de l'objectif 2 de la formation (import et anomalies).
+# signale. Travaille l'objectif 2 de la formation (import et anomalies).
 #
 # Données : la copie locale de FishTrack23, faite par
 # jour_1_atelier_1_organiser.R (déjà lancé). Dawkins et al.,

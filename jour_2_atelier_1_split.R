@@ -1,10 +1,9 @@
 # =============================================================================
 # jour_2_atelier_1_split.R : construire un split robuste
-# À rendre : une fois complété, déposez ce script dans la boîte kDrive IACV.
 # =============================================================================
 # Script à compléter : split par station et split emboîté, par listes
 # imposées, puis vérification qu'aucun groupe n'est dans deux jeux. Avec le
-# script de troncature, trace de l'objectif 3 de la formation (split,
+# script de troncature, travaille l'objectif 3 de la formation (split,
 # ré-échantillonnage, fuite).
 #
 # Données : l'extrait de FishTrack23 copié dans data/ au jour 1, et la table

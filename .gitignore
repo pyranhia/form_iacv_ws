@@ -11,3 +11,7 @@ mlartifacts/
 # RStudio
 .Rproj.user/
 .Rhistory
+
+# Écrits par les scripts
+data/
+runs_reference/*/trained_model/

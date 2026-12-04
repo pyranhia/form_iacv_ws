@@ -48,7 +48,6 @@ required <- c(
   igraph = NA,
   withr = NA,
   mlflow = "3.10.1",
-  devtools = NA,
   testthat = "3.0.0",
   renv = NA
 )

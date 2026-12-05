@@ -14,8 +14,8 @@ library(testthat)
 library(here)
 library(seal)
 
-# ---- 1. Les deux splits du bloc 1 --------------------------------------------
-# Mêmes appels qu'au bloc 1 : sans tirage, on retrouve les mêmes splits.
+# ---- 1. Le split par station du bloc 1 --------------------------------------
+# Même appel qu'au bloc 1 : sans tirage, on retrouve le même split.
 data_dir <- here("data", "fishtrack23")
 csv_files <- list.files(
   data_dir,
@@ -44,53 +44,48 @@ split_station <- make_split(
   test_units = "761901310",
   val_units = "June-SpiderBlocks"
 )
-split_nested <- make_split(
-  det,
-  split_unit = c("vessel", "station"),
-  prop_test = 0,
-  test_units = "IFREMER-Trawl",
-  val_units = "761901310"
-)
 
-# ---- 2. Les images du train, par espèce (split par station) -----------------
-# images_species : une ligne par image et par espèce, dans le train.
-# <Votre code ici>
-
-# Nombre d'espèces sur chaque image.
+# ---- 2. Les images du train, par espèce --------------------------------------
+# Une ligne par image et par espèce, avec le nombre d'espèces de l'image
 # <Votre code ici>
 
 # n_images et n_single par espèce, de la plus courante à la plus rare.
 # <Votre code ici>
 
-# ---- 3. Le plafond -----------------------------------------------------------
+# ---- 3. Le plafond et les images à retirer -----------------------------------
 # cap : le plafond, et pourquoi en commentaire.
 # <Votre code ici>
 
-# ---- 4. Troncature du train (split par station) -----------------------------
 # k_species : les espèces au-dessus du plafond, et leur pas k.
 # <Votre code ici>
 
-# Toutes les espèces de l'image dépassent le plafond ; le plus grand pas
+# removed : les images à retirer, parmi celles à une seule espèce.
+# Une image sur k gardée dans chaque vidéo, dans l'ordre des frames
 # <Votre code ici>
 
-# Une candidate sur k gardée dans chaque vidéo, dans l'ordre des frames
-# <Votre code ici>
-
+# ---- 4. Retirer les images et vérifier les effectifs -------------------------
 # split_station_cut : sans les images de removed, dans le train seulement.
 # <Votre code ici>
 
+# Vérification. Code fourni.
 # Images du train par espèce, avant et après
-# <Votre code ici>
+split_station_cut |>
+  filter(side == "train") |>
+  distinct(video, frame_id, species) |>
+  count(species, name = "n_after") |>
+  right_join(
+    count(images_species, species, name = "n_before"),
+    by = "species"
+  ) |>
+  arrange(desc(n_before))
 
-# Validation et test inchangés
-# <Votre code ici>
+# Validation et test inchangés : pas de message si c'est le cas
+expect_equal(
+  filter(split_station_cut, side != "train"),
+  filter(split_station, side != "train")
+)
 
-# ---- 5. Pour aller plus loin : troncature du train (split emboîté) -----------
-# Facultatif : la suite du script n'en a pas besoin.
-# split_nested_cut : même règle et même plafond, avec les mêmes contrôles.
-# <Votre code ici>
-
-# ---- 6. Des images à côté des CSV --------------------------------------------
+# ---- 5. Des images à côté des CSV --------------------------------------------
 # seal ne fournit que les vidéos : une image vide par frame annotée, à côté
 # d'un CSV réécrit (frame 0 -> frame000001.jpg). Code fourni.
 images_dir <- here("data", "fishtrack23_images")
@@ -117,26 +112,42 @@ walk2(csv_files, new_csvs, \(from, to) {
 split_station_jpg <- split_station_cut |>
   mutate(image_id = sprintf("frame%06d.jpg", frame_id + 1))
 
-# ---- 7. Les listes pour viame train ------------------------------------------
-# Les 10 espèces, comme pour les deux runs du bloc 4
-# <Votre code ici>
+# ---- 6. Les listes pour viame train ------------------------------------------
+# Code fourni.
+# Les 10 espèces, comme pour les deux entraînements du bloc 4
+labels_file <- file.path(images_dir, "labels.txt")
+write_lines(sort(unique(det$species)), labels_file)
 
-# Les listes du split par station dans data/viame_lists/station, puis les
-# fichiers écrits.
-# <Votre code ici>
+# Un sous-dossier par split ; relancer le script réécrit les listes
+lists_dir <- here("data", "viame_lists")
+write_viame_lists(
+  split_station_jpg,
+  csv_paths = new_csvs,
+  labels = labels_file,
+  dir = file.path(lists_dir, "station")
+)
 
-# Une liste d'images, puis sa liste de vérité
-# <Votre code ici>
+list.files(file.path(lists_dir, "station"))
 
-# ---- 8. Les listes correspondent-elles au split ? ----------------------------
-# Nombre de lignes de la liste d'images d'un côté
-n_lines <- function(dir, side) {
-  length(read_lines(file.path(dir, str_c(side, "_list.txt"))))
-}
+# Les trois premières lignes de la liste de test, puis de sa vérité,
+# avec des chemins affichés depuis la racine du projet
+project_root <- str_c(here(), "/")
+read_lines(file.path(lists_dir, "station", "test_list.txt"), n_max = 3) |>
+  str_remove(fixed(project_root))
+read_lines(file.path(lists_dir, "station", "test_truth.txt"), n_max = 3) |>
+  str_remove(fixed(project_root))
 
-# n_station : les images de chaque côté, comparées aux lignes des listes.
-# <Votre code ici>
+# Une ligne par image : le nombre de lignes de chaque liste doit être le
+# nombre d'images de son côté
+split_station_jpg |>
+  distinct(side, file, image_id) |>
+  count(side, name = "n_images") |>
+  mutate(
+    n_lines = map_int(side, \(s) {
+      length(read_lines(file.path(lists_dir, "station", str_c(s, "_list.txt"))))
+    })
+  )
 
-# ---- 9. Bilan ----------------------------------------------------------------
+# ---- 7. Bilan ----------------------------------------------------------------
 # La règle de troncature, le plafond, ce qui est vérifié, le rôle des listes.
 # <Votre code ici>

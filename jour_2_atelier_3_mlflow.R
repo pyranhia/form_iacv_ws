@@ -1,15 +1,13 @@
 # =============================================================================
 # jour_2_atelier_3_mlflow.R : MLflow, principes
 # =============================================================================
-# Script à compléter : vérifier que R trouve le serveur, créer un run
-# factice, le retrouver.
+# Script fourni, à lancer ligne par ligne : vérifier que R trouve le serveur,
+# créer un run factice, le retrouver.
 # =============================================================================
 
 library(tidyverse)
-library(testthat)
 library(here)
 library(mlflow)
-library(seal)
 
 # ---- 1. Le serveur -----------------------------------------------------------
 # Serveur lancé dans un terminal, depuis un dossier dédié :
@@ -17,26 +15,42 @@ library(seal)
 Sys.getenv("MLFLOW_TRACKING_URI")
 
 # ---- 2. Un run factice -------------------------------------------------------
-# L'expérience iacv_bloc_3, puis un run nommé essai_factice.
-# <Votre code ici>
+mlflow_set_experiment(experiment_name = "iacv_bloc_3")
+
+run <- mlflow_start_run()
+mlflow_set_tag("mlflow.runName", "essai_factice")
 
 # Paramètres : choisis avant l'entraînement
-# <Votre code ici>
+mlflow_log_param("split_unit", "station")
+mlflow_log_param("seed", 1)
 
 # Métrique : mesurée après (valeur inventée)
-# <Votre code ici>
+mlflow_log_metric("ap50", 0.42)
 
 # Tag : une étiquette
-# <Votre code ici>
+mlflow_set_tag("statut", "demonstration")
 
 # Artefact : un fichier gardé avec le run
-# <Votre code ici>
+notes <- here("data", "notes.txt")
+write_lines("Run factice du bloc 3 : rien n'a été entraîné.", notes)
+mlflow_log_artifact(notes)
 
-# Fermer le run.
-# <Votre code ici>
+mlflow_end_run()
+
+# L'adresse du run dans l'interface
+str_c(
+  Sys.getenv("MLFLOW_TRACKING_URI"),
+  "/#/experiments/",
+  run$experiment_id,
+  "/runs/",
+  run$run_uuid
+)
 
 # ---- 3. Retrouver le run -----------------------------------------------------
-# runs : les runs de iacv_bloc_3, avec leur nom, statut et heure de début.
-# <Votre code ici>
+runs <- mlflow_search_runs(
+  experiment_ids = mlflow_get_experiment(name = "iacv_bloc_3")$experiment_id
+)
+runs |>
+  select(run_name, status, start_time)
 
 # Puis dans l'interface, à l'adresse de MLFLOW_TRACKING_URI.

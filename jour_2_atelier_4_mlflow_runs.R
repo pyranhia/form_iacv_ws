@@ -12,7 +12,6 @@
 # =============================================================================
 
 library(tidyverse)
-library(testthat)
 library(here)
 library(mlflow)
 library(seal)
@@ -63,18 +62,33 @@ split_nested <- make_split(
 )
 
 # ---- 2. L'empreinte d'un dossier ---------------------------------------------
-# Copie des annotations, vidée d'abord pour que le script se relance
-# <Votre code ici>
+# Code fourni.
+# Une copie du dossier des annotations, vidée d'abord pour que le script se
+# relance
+copy_dir <- here("data", "fishtrack23_copie")
+unlink(copy_dir, recursive = TRUE)
+dir.create(copy_dir)
+file.copy(list.files(data_dir, full.names = TRUE), copy_dir, recursive = TRUE)
 
 # Même contenu ailleurs : même empreinte
-# <Votre code ici>
+dataset_fingerprint(data_dir)
+dataset_fingerprint(copy_dir)
 
-# Une ligne retirée d'un seul CSV : l'empreinte change
-# <Votre code ici>
+# Une ligne retirée d'un seul CSV de la copie : l'empreinte change
+one_csv <- list.files(
+  copy_dir,
+  pattern = "\\.csv$",
+  recursive = TRUE,
+  full.names = TRUE
+)[1]
+lines <- read_lines(one_csv)
+write_lines(lines[-length(lines)], one_csv)
+dataset_fingerprint(copy_dir)
 
 # ---- 3. Le split tel que VIAME l'a reçu --------------------------------------
+# Code fourni.
 # Les images d'un dossier de listes : une ligne par image, avec son côté,
-# sa vidéo et le nom de l'image. Code fourni.
+# sa vidéo et le nom de l'image
 read_list_images <- function(lists_dir) {
   c("train", "validation", "test") |>
     set_names() |>
@@ -90,78 +104,93 @@ read_list_images <- function(lists_dir) {
 
 images_station <- read_list_images(file.path(ref_dir, "station", "lists"))
 images_nested <- read_list_images(file.path(ref_dir, "nested", "lists"))
-count(images_station, side)
-count(images_nested, side)
 
-# Les détections des images des listes, du même côté
-# <Votre code ici>
+# Dans chaque split, les détections des images données à VIAME, du même côté
+split_station_viame <- split_station |>
+  mutate(image_id = sprintf("frame%06d.jpg", frame_id + 1)) |>
+  semi_join(images_station, by = c("side", "video", "image_id"))
+split_nested_viame <- split_nested |>
+  mutate(image_id = sprintf("frame%06d.jpg", frame_id + 1)) |>
+  semi_join(images_nested, by = c("side", "video", "image_id"))
 
-# Chaque image annotée d'une liste est retrouvée dans le split
-annotated_station <- images_station |>
-  semi_join(
-    mutate(split_station, image_id = sprintf("frame%06d.jpg", frame_id + 1)),
-    by = c("video", "image_id")
-  )
-expect_equal(
-  nrow(distinct(split_station_viame, side, video, image_id)),
-  nrow(annotated_station)
-)
+split_station_viame |>
+  count(side)
 
 # ---- 4. Les sorties des deux entraînements -----------------------------------
-# Dézippe la sortie d'un split à côté de son zip et rend le chemin du dossier.
 # Code fourni.
+# Dézippe la sortie d'un split à côté de son zip et rend le chemin du dossier
 unzip_run <- function(split_name) {
   out_dir <- file.path(ref_dir, split_name, "trained_model")
   unzip(file.path(ref_dir, split_name, "trained_model.zip"), exdir = out_dir)
   out_dir
 }
-# out_station et out_nested : les sorties dézippées, puis les fichiers de
-# out_station.
-# <Votre code ici>
 
-# ap50 et F1 de l'évaluation finale sur le test
-# <Votre code ici>
+out_station <- unzip_run("station")
+out_nested <- unzip_run("nested")
 
-# L'empreinte des listes données à VIAME
-# <Votre code ici>
+# Métriques du test
+metrics_station <- jsonlite::read_json(
+  file.path(out_station, "model_evaluation", "test", "metrics.json")
+)
+metrics_nested <- jsonlite::read_json(
+  file.path(out_nested, "model_evaluation", "test", "metrics.json")
+)
+metrics_station[c("ap50", "f1_score")]
+metrics_nested[c("ap50", "f1_score")]
 
-# ---- 5. Le premier run, à la main --------------------------------------------
-# Ce qui va en paramètre, en métrique, en tag et en artefact, et pourquoi, en
-# commentaire. Puis l'expérience iacv_fishtrack23 et son identifiant.
-# <Votre code ici>
+# Empreinte des listes de chaque split
+fp_station <- dataset_fingerprint(file.path(ref_dir, "station", "lists"))
+fp_nested <- dataset_fingerprint(file.path(ref_dir, "nested", "lists"))
 
-# Effectifs de chaque côté : détections et stations
-# <Votre code ici>
+# ---- 5. Le run du split par station ------------------------------------------
+# Code fourni.
+experiment <- "iacv_fishtrack23"
 
-# Pas de doublon : on n'enregistre que si aucun run de ce nom n'existe
-# <Votre code ici>
+run_station <- log_viame_run(
+  name = "station_yolo_mini",
+  output_dir = out_station,
+  fingerprint = fp_station,
+  experiment = experiment,
+  split = split_station_viame,
+  split_unit = "station",
+  seed = seed,
+  detector = "mit_yolo",
+  viame_version = "0.23.6",
+  config = "train_detector_mit_yolo_v9_s_640.conf",
+  note = "Split par station : test sur la station 761901310.",
+  params = list(max_epochs = 10),
+  metrics = list(
+    test_ap50 = metrics_station$ap50,
+    test_f1_score = metrics_station$f1_score
+  ),
+  tags = list(statut = "reference")
+)
 
-# Le run station_yolo_mini, avec les fonctions mlflow_*, s'il n'existe pas.
-# <Votre code ici>
-
-# ---- 6. Le second run, avec log_viame_run() ----------------------------------
-# Le run nested_yolo_mini avec log_viame_run(), avec le même garde-fou.
-# <Votre code ici>
+# L'adresse du run dans l'interface
+experiment_id <- mlflow_get_experiment(name = experiment)$experiment_id
+str_c(
+  Sys.getenv("MLFLOW_TRACKING_URI"),
+  "/#/experiments/",
+  experiment_id,
+  "/runs/",
+  run_station
+)
 
 # Pour aller plus loin : log_viame_run, seal:::read_model_card,
 # seal:::read_train_info
 
+# ---- 6. Le run du split emboîté ----------------------------------------------
+# run_nested : le même appel, avec ce qui change pour le split emboîté. Puis
+# son adresse dans l'interface.
+# <Votre code ici>
+
 # ---- 7. Comparer les deux runs -----------------------------------------------
-# Les paramètres côte à côte, un run par colonne
-# <Votre code ici>
+# L'adresse de l'expérience dans l'interface
+str_c(Sys.getenv("MLFLOW_TRACKING_URI"), "/#/experiments/", experiment_id)
 
-# Mêmes clés, en dehors des lectures bonus card_*
-# <Votre code ici>
-
-# Les métriques des deux runs
-runs |>
-  select(run_name, metrics) |>
-  unnest(metrics) |>
-  select(run_name, key, value)
-
-# Puis dans l'interface : les deux runs cochés, puis Compare.
+# Puis dans l'interface : les deux runs cochés, Compare, puis Show diff only.
 
 # ---- 8. Bilan ----------------------------------------------------------------
-# Ce qui va en paramètre, en métrique, en tag et en artefact, et comment le
-# script n'enregistre pas deux fois le même run.
+# Ce qui va en paramètre, en métrique, en tag et en artefact, et pourquoi
+# relancer le script n'enregistre pas deux fois le même run.
 # <Votre code ici>

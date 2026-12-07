@@ -37,6 +37,16 @@ clusters <- build_clusters(det)
 det <- det |>
   left_join(clusters, by = c("video", "track_id"))
 
+# Les vidéos sans détection : une ligne chacune, species à NA. Seulement
+# celles des CSV lus (Cam2-1 reste écartée).
+empty_videos <- meta |>
+  anti_join(det, by = "video") |>
+  filter(video %in% tools::file_path_sans_ext(basename(csv_files))) |>
+  mutate(file = str_c(video, ".csv"))
+
+det <- det |>
+  bind_rows(empty_videos)
+
 split_station <- make_split(
   det,
   split_unit = "station",
@@ -108,9 +118,16 @@ walk2(csv_files, new_csvs, \(from, to) {
   file.create(file.path(dirname(to), unique(jpg)))
 })
 
-# Dans le split tronqué, image_id prend aussi le nom de l'image
+# Dans le split tronqué, image_id prend aussi le nom de l'image. Une vidéo
+# sans détection garde image_id à NA.
 split_station_jpg <- split_station_cut |>
-  mutate(image_id = sprintf("frame%06d.jpg", frame_id + 1))
+  mutate(
+    image_id = if_else(
+      is.na(frame_id),
+      NA,
+      sprintf("frame%06d.jpg", frame_id + 1)
+    )
+  )
 
 # ---- 6. Les listes pour viame train ------------------------------------------
 # Code fourni.
@@ -140,6 +157,7 @@ read_lines(file.path(lists_dir, "station", "test_truth.txt"), n_max = 3) |>
 # Une ligne par image : le nombre de lignes de chaque liste doit être le
 # nombre d'images de son côté
 split_station_jpg |>
+  filter(!is.na(image_id)) |>
   distinct(side, file, image_id) |>
   count(side, name = "n_images") |>
   mutate(

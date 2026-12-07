@@ -40,6 +40,16 @@ clusters <- build_clusters(det)
 det <- det |>
   left_join(clusters, by = c("video", "track_id"))
 
+# Les vidéos sans détection : une ligne chacune, species à NA. Seulement
+# celles des CSV lus (Cam2-1 reste écartée).
+empty_videos <- meta |>
+  anti_join(det, by = "video") |>
+  filter(video %in% tools::file_path_sans_ext(basename(csv_files))) |>
+  mutate(file = str_c(video, ".csv"))
+
+det <- det |>
+  bind_rows(empty_videos)
+
 # Les espèces de chaque station. Code fourni.
 det |>
   count(vessel, station, species)
@@ -104,6 +114,7 @@ dates <- tribble(
   ~station            , ~date        ,
   "761901309"         , "2019-05-14" ,
   "761901310"         , "2019-05-15" ,
+  "Feb-Tules"         , "2020-02-19" ,
   "April-Tules"       , "2020-04-22" ,
   "June-SpiderBlocks" , "2020-06-17" ,
   "GP024711"          , "2021-02-09"

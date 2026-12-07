@@ -1,9 +1,9 @@
 # =============================================================================
 # jour_1_atelier_2_metadata.R : inventaire et contrôle des métadonnées
 # =============================================================================
-# Script à compléter : lister les fichiers, repérer ceux à qui il manque une
-# métadonnée indispensable, et dire quoi corriger dans la table. Travaille
-# l'objectif 1 de la formation (inventaire et métadonnées).
+# Script à compléter : lister les fichiers, repérer les dossiers à qui il
+# manque une métadonnée indispensable, et dire quoi corriger dans la table.
+# Travaille l'objectif 1 de la formation (inventaire et métadonnées).
 #
 # Données : la copie locale de FishTrack23, faite par
 # jour_1_atelier_1_organiser.R (déjà lancé), et la table de
@@ -33,11 +33,11 @@ file.copy(
 # indispensables, et pourquoi en commentaire.
 # <Votre code ici>
 
-# ---- 3. Fichiers incomplets, à la main ---------------------------------------
+# ---- 3. Dossiers incomplets, à la main ---------------------------------------
 # files_meta : chaque fichier avec les métadonnées de son dossier.
 # <Votre code ici>
 
-# missing_hand : une ligne par fichier et par métadonnée indispensable
+# missing_hand : une ligne par dossier et par métadonnée indispensable
 # manquante.
 # <Votre code ici>
 
@@ -49,7 +49,7 @@ file.copy(
 # <Votre code ici>
 
 # ---- 5. Ce qu'il faut corriger dans la table ---------------------------------
-# Les trous par dossier, puis les lignes de la table sans dossier.
+# Les lignes de la table sans dossier, à rapprocher de missing.
 # <Votre code ici>
 
 # Pour chaque trou : ce qu'il faut corriger dans la table.

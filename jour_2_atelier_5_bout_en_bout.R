@@ -10,7 +10,8 @@
 #   1. lire et contrôler l'export (read_viame_csv(), validate_viame(),
 #      find_duplicate_images()) ;
 #   2. découper par cluster de tracks (make_split(), check_leakage()) ;
-#   3. tronquer le train, réduire la validation et le test ;
+#   3. tronquer le train (truncate_train()), réduire la validation et le
+#      test ;
 #   4. écrire les listes et lancer viame train ;
 #   5. enregistrer le run dans MLflow (log_viame_run()), puis le comparer au
 #      run par station du bloc 4 ;

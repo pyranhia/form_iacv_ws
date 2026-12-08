@@ -57,28 +57,28 @@ split_station <- make_split(
 )
 
 # ---- 2. Les images du train, par espèce --------------------------------------
-# Une ligne par image et par espèce, avec le nombre d'espèces de l'image
-# <Votre code ici>
+# Code fourni. Une ligne par image et par espèce, avec le nombre d'espèces
+# de l'image, puis n_images et n_single par espèce, de la plus courante à la
+# plus rare.
+images_species <- split_station |>
+  filter(side == "train", !is.na(species)) |>
+  distinct(video, frame_id, species) |>
+  add_count(video, frame_id, name = "n_species")
 
-# n_images et n_single par espèce, de la plus courante à la plus rare.
-# <Votre code ici>
+images_species |>
+  group_by(species) |>
+  summarise(n_images = n(), n_single = sum(n_species == 1)) |>
+  arrange(desc(n_images))
 
-# ---- 3. Le plafond et les images à retirer -----------------------------------
+# ---- 3. Le plafond et la troncature ------------------------------------------
 # cap : le plafond, et pourquoi en commentaire.
 # <Votre code ici>
 
-# k_species : les espèces au-dessus du plafond, et leur pas k.
+# split_station_cut : le train tronqué avec truncate_train().
 # <Votre code ici>
 
-# removed : les images à retirer, parmi celles à une seule espèce.
-# Une image sur k gardée dans chaque vidéo, dans l'ordre des frames
-# <Votre code ici>
-
-# ---- 4. Retirer les images et vérifier les effectifs -------------------------
-# split_station_cut : sans les images de removed, dans le train seulement.
-# <Votre code ici>
-
-# Vérification. Code fourni.
+# ---- 4. Vérifier les effectifs -----------------------------------------------
+# Code fourni.
 # Images du train par espèce, avant et après
 split_station_cut |>
   filter(side == "train") |>

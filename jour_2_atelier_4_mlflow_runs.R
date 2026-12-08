@@ -128,16 +128,6 @@ unzip_run <- function(split_name) {
 out_station <- unzip_run("station")
 out_nested <- unzip_run("nested")
 
-# Métriques du test
-metrics_station <- jsonlite::read_json(
-  file.path(out_station, "model_evaluation", "test", "metrics.json")
-)
-metrics_nested <- jsonlite::read_json(
-  file.path(out_nested, "model_evaluation", "test", "metrics.json")
-)
-metrics_station[c("ap50", "f1_score")]
-metrics_nested[c("ap50", "f1_score")]
-
 # Empreinte des listes de chaque split
 fp_station <- dataset_fingerprint(file.path(ref_dir, "station", "lists"))
 fp_nested <- dataset_fingerprint(file.path(ref_dir, "nested", "lists"))
@@ -159,10 +149,6 @@ run_station <- log_viame_run(
   config = "train_detector_mit_yolo_v9_s_640.conf",
   note = "Split par station : test sur la station 761901310.",
   params = list(max_epochs = 10),
-  metrics = list(
-    test_ap50 = metrics_station$ap50,
-    test_f1_score = metrics_station$f1_score
-  ),
   tags = list(statut = "reference")
 )
 

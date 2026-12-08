@@ -24,7 +24,21 @@ library(seal)
 # ---- 3. Découper par cluster de tracks --------------------------------------
 # seed : la graine, une fois pour tout le script.
 # split : la sortie de make_split().
+# leak : la sortie de check_leakage().
 # <Votre code ici>
+
+# Code fourni : composition de chaque côté, en parts
+leak$species |>
+  mutate(side = factor(side, levels = c("train", "validation", "test"))) |>
+  ggplot(aes(x = side, y = n, fill = species)) +
+  geom_col(position = "fill")
+
+# Code fourni : une barre par côté pour chaque espèce
+leak$species |>
+  mutate(side = factor(side, levels = c("train", "validation", "test"))) |>
+  ggplot(aes(x = species, y = n, fill = side)) +
+  geom_col(position = "dodge") +
+  coord_flip()
 
 # ---- 4. Tronquer le train, réduire la validation et le test -----------------
 # Code fourni au bloc 2. Une ligne par image et par espèce, puis le nombre

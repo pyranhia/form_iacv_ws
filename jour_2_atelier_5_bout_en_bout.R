@@ -7,7 +7,8 @@
 # blocs précédents, sur votre export :
 #   0. inventorier et contrôler les métadonnées (inventory_files(),
 #      check_metadata()) ;
-#   1. lire et contrôler l'export (read_viame_csv(), validate_viame()) ;
+#   1. lire et contrôler l'export (read_viame_csv(), validate_viame(),
+#      find_duplicate_images()) ;
 #   2. découper par cluster de tracks (make_split(), check_leakage()) ;
 #   3. tronquer le train, réduire la validation et le test ;
 #   4. écrire les listes et lancer viame train ;

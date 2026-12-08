@@ -52,7 +52,8 @@ split_station <- make_split(
   split_unit = "station",
   prop_test = 0,
   test_units = "761901310",
-  val_units = "June-SpiderBlocks"
+  val_units = "June-SpiderBlocks",
+  seed = 1
 )
 
 # ---- 2. Les images du train, par espèce --------------------------------------

@@ -89,7 +89,8 @@ split_nested <- make_split(
   split_unit = c("vessel", "station"),
   prop_test = 0,
   test_units = "IFREMER-Trawl",
-  val_units = "761901310"
+  val_units = "761901310",
+  seed = 1
 )
 
 split_nested |>

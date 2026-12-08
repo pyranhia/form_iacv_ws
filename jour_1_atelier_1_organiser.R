@@ -84,3 +84,14 @@ det |>
 # ---- 6. La même chose avec join_metadata() -----------------------------------
 # det_seal, comparé à det_meta, puis les détections par bateau et par station.
 # <Votre code ici>
+
+# ---- 7. Le portrait du jeu (code fourni) ------------------------------------
+# Une ligne par station : ses vidéos, ses détections et ses espèces.
+det_meta |>
+  group_by(vessel, station) |>
+  summarise(
+    n_videos = n_distinct(video),
+    n_detections = n(),
+    n_species = n_distinct(species)
+  ) |>
+  ungroup()

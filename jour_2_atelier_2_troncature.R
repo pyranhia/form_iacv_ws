@@ -57,18 +57,14 @@ split_station <- make_split(
 )
 
 # ---- 2. Les images du train, par espèce --------------------------------------
-# Code fourni. Une ligne par image et par espèce, avec le nombre d'espèces
-# de l'image, puis n_images et n_single par espèce, de la plus courante à la
-# plus rare.
+# Code fourni. Une ligne par image et par espèce, puis le nombre d'images
+# par espèce, de la plus courante à la plus rare.
 images_species <- split_station |>
   filter(side == "train", !is.na(species)) |>
-  distinct(video, frame_id, species) |>
-  add_count(video, frame_id, name = "n_species")
+  distinct(video, frame_id, species)
 
 images_species |>
-  group_by(species) |>
-  summarise(n_images = n(), n_single = sum(n_species == 1)) |>
-  arrange(desc(n_images))
+  count(species, name = "n_images", sort = TRUE)
 
 # ---- 3. Le plafond et la troncature ------------------------------------------
 # cap : le plafond, et pourquoi en commentaire.

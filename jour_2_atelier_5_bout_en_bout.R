@@ -1,22 +1,100 @@
 # =============================================================================
 # jour_2_atelier_5_bout_en_bout.R : de bout en bout sur votre export
+# =============================================================================
+# Script à écrire : la chaîne complète sur votre export, en reprenant les
+# scripts des blocs précédents. Les consignes sont dans les notes du jour 2
+# (« De bout en bout sur votre export »). Il n'y a pas de solution : c'est
+# votre export, et vos décisions. Travaille les quatre objectifs de la
+# formation.
+#
 # À rendre : déposez ce script dans la boîte kDrive IACV à la fin du bloc,
-# dans l'état où il est. C'est la trace des quatre objectifs de la formation.
+# dans l'état où il est. Ce qui n'a pas tourné est noté à la section 7.
 # =============================================================================
-# Script à écrire de l'exercice du jour 2, bloc 5. Il reprend les scripts des
-# blocs précédents, sur votre export :
-#   0. inventorier et contrôler les métadonnées (inventory_files(),
-#      check_metadata()) ;
-#   1. lire et contrôler l'export (read_viame_csv(), validate_viame(),
-#      find_duplicate_images()) ;
-#   2. découper par cluster de tracks (make_split(), check_leakage()) ;
-#   3. tronquer le train (truncate_train()), réduire la validation et le
-#      test ;
-#   4. écrire les listes et lancer viame train ;
-#   5. enregistrer le run dans MLflow (log_viame_run()), puis le comparer au
-#      run par station du bloc 4 ;
-#   6. noter les ajustements.
-# Les consignes et le code de la réduction de la validation et du test sont
-# dans les notes du jour 2. Il n'y a pas de solution : c'est votre export, et
-# vos décisions.
-# =============================================================================
+
+library(tidyverse)
+library(testthat)
+library(seal)
+
+# ---- 1. Inventorier et contrôler les métadonnées ----------------------------
+# <Votre code ici>
+
+# ---- 2. Lire et contrôler l'export ------------------------------------------
+# <Votre code ici>
+
+# ---- 3. Découper par cluster de tracks --------------------------------------
+# seed : la graine, une fois pour tout le script.
+# split : la sortie de make_split().
+# <Votre code ici>
+
+# ---- 4. Tronquer le train, réduire la validation et le test -----------------
+# Code fourni au bloc 2. Une ligne par image et par espèce, puis le nombre
+# d'images par espèce, de la plus courante à la plus rare.
+images_species <- split |>
+  filter(side == "train", !is.na(species)) |>
+  distinct(video, frame_id, species)
+
+images_species |>
+  count(species, name = "n_images", sort = TRUE)
+
+# cap : le plafond, et pourquoi en commentaire.
+# split_cut : le train tronqué avec truncate_train().
+# <Votre code ici>
+
+# Code fourni au bloc 2 : images du train par espèce, avant et après
+split_cut |>
+  filter(side == "train") |>
+  distinct(video, frame_id, species) |>
+  count(species, name = "n_after") |>
+  right_join(
+    count(images_species, species, name = "n_before"),
+    by = "species"
+  ) |>
+  arrange(desc(n_before))
+
+# Validation et test inchangés : pas de message si c'est le cas
+expect_equal(
+  filter(split_cut, side != "train"),
+  filter(split, side != "train")
+)
+
+# Réduire la validation et le test : code fourni. Exception pour la
+# démonstration, l'évaluation finale de VIAME prend environ 7 s par image
+# de validation et de test. Le train ne change pas.
+
+# Nombre d'images tirées par espèce, de chaque côté : à ajuster pour arriver
+# à une vingtaine d'images par côté
+n_per_species <- 4
+
+# Tirage des images de la validation et du test, espèce par espèce
+set.seed(seed)
+kept_images <- split_cut |>
+  filter(side != "train") |>
+  distinct(side, file, image_id, species) |>
+  group_by(side, species) |>
+  slice_sample(n = n_per_species) |>
+  ungroup() |>
+  # Une image tirée pour deux espèces ne compte qu'une fois
+  distinct(side, file, image_id)
+
+# Le train ne change pas ; une image tirée garde toutes ses détections
+split_small <- bind_rows(
+  filter(split_cut, side == "train"),
+  semi_join(split_cut, kept_images, by = c("side", "file", "image_id"))
+)
+
+# Nombre d'images de chaque côté
+split_small |>
+  distinct(side, file, image_id) |>
+  count(side)
+
+# ---- 5. Écrire les listes et lancer l'entraînement --------------------------
+# <Votre code ici>
+
+# ---- 6. Enregistrer le run dans MLflow --------------------------------------
+# <Votre code ici>
+
+# ---- 7. Noter les ajustements -----------------------------------------------
+# Ce qui a coincé sur vos données, et ce qui n'a pas tourné.
+# - Petit correctif :
+# - Question pour la séance de suivi :
+# - Évolution :

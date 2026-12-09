@@ -132,6 +132,16 @@ out_nested <- unzip_run("nested")
 fp_station <- dataset_fingerprint(file.path(ref_dir, "station", "lists"))
 fp_nested <- dataset_fingerprint(file.path(ref_dir, "nested", "lists"))
 
+# Deux métriques du test, lues dans l'évaluation écrite par VIAME
+read_test_metrics <- function(out_dir) {
+  file.path(out_dir, "model_evaluation", "test", "metrics.json") |>
+    jsonlite::read_json() |>
+    keep_at(c("ap50", "f1_score"))
+}
+
+read_test_metrics(out_station)
+read_test_metrics(out_nested)
+
 # ---- 5. Le run du split par station ------------------------------------------
 # Code fourni.
 experiment <- "iacv_fishtrack23"

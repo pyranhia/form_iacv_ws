@@ -1,5 +1,5 @@
 # =============================================================================
-# jour_1_atelier_3_viame.R : lire et contrôler un export VIAME
+# jour_1_atelier_4_viame.R : lire et contrôler un export VIAME
 # =============================================================================
 # Script à compléter : lire les exports, les contrôler avec
 # validate_viame(), puis justifier en commentaire ce qu'on garde, retire ou
@@ -14,7 +14,7 @@ library(tidyverse)
 library(seal)
 library(here)
 
-# ---- 1. Lecture --------------------------------------------------------------
+# ---- 1. Lire les exports -----------------------------------------------------
 data_dir <- here("data", "fishtrack23")
 
 csv_files <- list.files(
@@ -33,7 +33,7 @@ x <- read_viame_csv(csv_files)
 # La forme des image_id, puis les longueurs manquantes.
 # <Votre code ici>
 
-# ---- 2. Contrôle -------------------------------------------------------------
+# ---- 2. Lancer le contrôle ---------------------------------------------------
 # v : le contrôle, sans liste d'espèces (pas de labels.txt). Puis le rapport
 # et ses règles de niveau erreur.
 # <Votre code ici>
@@ -41,7 +41,10 @@ x <- read_viame_csv(csv_files)
 # Pour un prochain export, que faire des erreurs ?
 # <Votre code ici>
 
-# ---- 3. Les tracks d'une seule frame -----------------------------------------
+# Pour aller plus loin : une liste d'espèces attendues, sans non_fish_animal.
+# <Votre code ici>
+
+# ---- 3. Examiner les tracks d'une seule frame --------------------------------
 # single : les tracks signalés. Puis leurs boîtes, et la dernière frame
 # annotée de leur vidéo. Les images font 1920 x 1080 pixels.
 # <Votre code ici>
@@ -79,7 +82,7 @@ x$detections |>
 # Ces tracks : les garder, les retirer ou les signaler ? Pourquoi ?
 # <Votre code ici>
 
-# ---- 4. Les coordonnées négatives --------------------------------------------
+# ---- 4. Examiner les coordonnées négatives -----------------------------------
 # neg : les détections signalées par out_of_image.
 # <Votre code ici>
 
@@ -100,7 +103,7 @@ neg |>
 # voit pas. Code de la règle : seal:::check_out_of_image
 # <Votre code ici>
 
-# ---- 5. Bilan ----------------------------------------------------------------
+# ---- 5. Faire le bilan -------------------------------------------------------
 # Ce qui est retiré, gardé et signalé.
 # <Votre code ici>
 

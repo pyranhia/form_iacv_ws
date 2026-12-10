@@ -1,10 +1,9 @@
 # =============================================================================
-# jour_1_atelier_4_fuite.R : fuite de données et choix de l'unité du split
+# jour_1_atelier_5_fuite.R : mesurer la fuite de données
 # =============================================================================
 # Script à compléter de la mise en pratique du jour 1, bloc 4 (début de
 # l'objectif 3) : mesurer la fuite d'un split naïf, regrouper les tracks en
-# clusters, comparer cinq niveaux d'unité, essayer deux tirages, puis choisir
-# l'unité du split.
+# clusters, puis comparer cinq niveaux d'unité.
 #
 # Données : l'extrait de FishTrack23 fourni avec seal, et la table de
 # métadonnées écrite par jour_1_atelier_1_organiser.R (déjà lancé).
@@ -16,9 +15,9 @@ library(testthat)
 library(seal)
 library(here)
 
-# ---- 1. Les détections et leurs métadonnées ----------------------------------
-# SEFSC-SeaMap-761901310-Cam2-1 reste hors des splits, comme dans les
-# entraînements de référence du jour 2.
+# ---- 1. Préparer les détections (code fourni) --------------------------------
+# SEFSC-SeaMap-761901310-Cam2-1 a été mise de côté pendant la préparation,
+# pour des tests d'inférence.
 data_dir <- here("data", "fishtrack23")
 csv_files <- list.files(
   data_dir,
@@ -44,7 +43,7 @@ det |>
   geom_col() +
   labs(x = "Nombre de détections", y = NULL, fill = "Bateau")
 
-# ---- 2. Un split naïf par détection, à la main -------------------------------
+# ---- 2. Mesurer à la main la fuite d'un split naïf ---------------------------
 # 20 % des détections en test, avec le même tirage que measure_leakage().
 n_det <- nrow(det)
 set.seed(1)
@@ -62,47 +61,17 @@ naive |>
 # train.
 # <Votre code ici>
 
-# ---- 3. La même mesure avec measure_leakage() --------------------------------
+# ---- 3. Comparer avec measure_leakage() --------------------------------------
 # leak_det, puis la comparaison avec pct_shared_images.
 # <Votre code ici>
 
-# ---- 4. Les clusters de tracks -----------------------------------------------
+# ---- 4. Regrouper les tracks en clusters -------------------------------------
 # clusters, puis det avec sa colonne cluster_id.
 # <Votre code ici>
 
 # Tracks et clusters par vidéo.
 # <Votre code ici>
 
-# ---- 5. La fuite à cinq niveaux ----------------------------------------------
+# ---- 5. Comparer cinq niveaux d'unité ----------------------------------------
 # leakage : la fuite de la détection au bateau.
-# <Votre code ici>
-
-# ---- 6. Les groupes à chaque niveau ------------------------------------------
-# Les détections, tracks, clusters, stations et bateaux.
-# <Votre code ici>
-
-# Les mêmes comptes par espèce.
-# <Votre code ici>
-
-# ---- 7. La strate de chaque station ------------------------------------------
-# L'espèce dominante de chaque station. En cas d'égalité, l'ordre
-# alphabétique décide.
-# <Votre code ici>
-
-# ---- 8. Un tirage par station : échec ----------------------------------------
-# Les places en test de chaque strate, puis l'arrêt de make_split().
-# <Votre code ici>
-
-# ---- 9. Un tirage par cluster ------------------------------------------------
-# split_cluster, puis les détections et les clusters de chaque côté.
-# <Votre code ici>
-
-# La part des détections de chaque côté avec seed = 3.
-# <Votre code ici>
-
-# Les groupes partagés : track, cluster, station.
-# <Votre code ici>
-
-# ---- 10. Décision ------------------------------------------------------------
-# L'unité retenue, et pourquoi.
 # <Votre code ici>

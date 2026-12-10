@@ -1,5 +1,5 @@
 # =============================================================================
-# jour_1_atelier_2_metadata.R : inventaire et contrôle des métadonnées
+# jour_1_atelier_3_metadata.R : inventaire et contrôle des métadonnées
 # =============================================================================
 # Script à compléter : lister les fichiers, repérer les dossiers à qui il
 # manque une métadonnée indispensable, et dire quoi corriger dans la table.
@@ -24,30 +24,30 @@ file.copy(
   meta_file
 )
 
-# ---- 1. Inventaire -----------------------------------------------------------
+# ---- 1. Inventorier les fichiers ---------------------------------------------
 # files : une ligne par fichier, puis le nombre de fichiers par extension.
 # <Votre code ici>
 
-# ---- 2. Métadonnées indispensables -------------------------------------------
+# ---- 2. Choisir les métadonnées indispensables -------------------------------
 # meta : la table, toutes colonnes en texte. required : les métadonnées
 # indispensables, et pourquoi en commentaire.
 # <Votre code ici>
 
-# ---- 3. Dossiers incomplets, à la main ---------------------------------------
+# ---- 3. Repérer à la main les dossiers incomplets ----------------------------
 # files_meta : chaque fichier avec les métadonnées de son dossier.
 # <Votre code ici>
 
 # missing_hand : les dossiers à qui il manque la station ou le bateau.
 # <Votre code ici>
 
-# ---- 4. La même chose avec check_metadata() ----------------------------------
+# ---- 4. Comparer avec check_metadata() ---------------------------------------
 # missing, puis ses dossiers comparés à ceux de missing_hand.
 # <Votre code ici>
 
 # Pour aller plus loin : une extension en majuscules.
 # <Votre code ici>
 
-# ---- 5. Ce qu'il faut corriger dans la table (code fourni) -------------------
+# ---- 5. Dire ce qu'il faut corriger dans la table (code fourni) --------------
 # Les lignes de la table sans dossier, à rapprocher de missing.
 meta |>
   anti_join(distinct(files_meta, folder), by = "folder")

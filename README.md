@@ -9,10 +9,13 @@ Il contient les scripts des mises en pratique, à compléter au fil des deux jou
 ```
 form_iacv_ws/
 ├── check_setup.R                        # Vérification du poste avant la formation
-├── jour_1_atelier_1_organiser.R         # Table de métadonnées, jointure
-├── jour_1_atelier_2_metadata.R          # Inventaire et contrôle des métadonnées
-├── jour_1_atelier_3_viame.R             # Lire et contrôler un export VIAME
-├── jour_1_atelier_4_fuite.R             # Fuite de données, unité du split
+├── jour_1_atelier_1_organiser.R         # Écrire la table de métadonnées
+├── jour_1_atelier_2_jointure.R          # Joindre la table aux détections
+├── jour_1_atelier_3_metadata.R          # Inventaire et contrôle des métadonnées
+├── jour_1_atelier_4_viame.R             # Lire et contrôler un export VIAME
+├── jour_1_atelier_5_fuite.R             # Mesurer la fuite de données
+├── jour_1_atelier_6_unite.R             # Choisir l'unité du split
+├── jour_1_atelier_7_tirages.R           # Premiers tirages avec make_split()
 ├── jour_2_atelier_1_split.R             # Construire un split robuste
 ├── jour_2_atelier_2_troncature.R        # Troncature du train, listes VIAME
 ├── jour_2_atelier_3_mlflow.R            # MLflow, principes

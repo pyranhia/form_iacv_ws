@@ -1,9 +1,9 @@
 # =============================================================================
-# jour_1_atelier_1_organiser.R : écrire la table de métadonnées, la joindre
+# jour_1_atelier_1_organiser.R : écrire la table de métadonnées
 # =============================================================================
 # Script à compléter de l'exercice du jour 1, bloc 1 (objectif 1) : lire le
-# bateau et la station dans le nom des vidéos, écrire la table, puis la
-# joindre aux détections.
+# bateau et la station dans le nom des vidéos, contrôler la table, puis
+# l'écrire.
 #
 # Données : l'extrait de FishTrack23 fourni avec seal. Dawkins et al.,
 # WACV 2024, CC BY 4.0.
@@ -24,11 +24,11 @@ file.copy(
 
 data_dir <- here("data", "fishtrack23")
 
-# ---- 1. Les vidéos -----------------------------------------------------------
+# ---- 1. Lister les vidéos ----------------------------------------------------
 # videos : les noms des fichiers mp4, sans chemin ni extension.
 # <Votre code ici>
 
-# ---- 2. Le bateau et la station, lus dans le nom ----------------------------
+# ---- 2. Lire le bateau et la station dans le nom -----------------------------
 # meta : le nom découpé sur les tirets. vessel : les deux premiers morceaux.
 # station : le troisième.
 # <Votre code ici>
@@ -42,56 +42,33 @@ cdfw <- tribble(
 )
 meta <- rows_update(meta, cdfw, by = "video")
 
+# Bloqué aux sections 1 ou 2 ? Décommentez ce bloc et lancez-le : il crée la
+# table complète. Passez ensuite à la section 3.
+# meta <- tribble(
+#   ~video,                            ~vessel,         ~station,
+#   "CDFW-LakeCam-April-Tules1",       "CDFW-LakeCam",  "April-Tules",
+#   "CDFW-LakeCam-Feb-Tules1",         "CDFW-LakeCam",  "Feb-Tules",
+#   "CDFW-LakeCam-June-SpiderBlocks1", "CDFW-LakeCam",  "June-SpiderBlocks",
+#   "IFREMER-Trawl-GP024711-F1191",    "IFREMER-Trawl", "GP024711",
+#   "IFREMER-Trawl-GP024711-F2123",    "IFREMER-Trawl", "GP024711",
+#   "IFREMER-Trawl-GP024711-F3072",    "IFREMER-Trawl", "GP024711",
+#   "SEFSC-SeaMap-761901309-Cam1-3",   "SEFSC-SeaMap",  "761901309",
+#   "SEFSC-SeaMap-761901309-Cam1-4",   "SEFSC-SeaMap",  "761901309",
+#   "SEFSC-SeaMap-761901309-Cam2-3",   "SEFSC-SeaMap",  "761901309",
+#   "SEFSC-SeaMap-761901310-Cam1-1",   "SEFSC-SeaMap",  "761901310",
+#   "SEFSC-SeaMap-761901310-Cam2-1",   "SEFSC-SeaMap",  "761901310",
+#   "SEFSC-SeaMap-761901310-Cam2-6",   "SEFSC-SeaMap",  "761901310",
+#   "SEFSC-SeaMap-761901310-Cam3-5",   "SEFSC-SeaMap",  "761901310"
+# )
+
+# ---- 3. Contrôler la table ---------------------------------------------------
 # Aucune case vide, puis les vidéos par bateau et par station.
 # <Votre code ici>
 
-# ---- 3. La table, écrite dans un fichier ------------------------------------
+# ---- 4. Écrire et relire la table (code fourni) ------------------------------
 # Dans data/, à côté de l'arborescence des données. À la relecture, toutes
 # les colonnes en texte : un numéro de déploiement n'est pas un nombre.
 meta_file <- here("data", "fishtrack23_metadata.csv")
 write_csv(meta, meta_file)
 
 meta <- read_csv(meta_file, col_types = cols(.default = col_character()))
-
-# ---- 4. Les détections -------------------------------------------------------
-csv_files <- list.files(
-  data_dir,
-  pattern = "\\.csv$",
-  recursive = TRUE,
-  full.names = TRUE
-)
-x <- read_viame_csv(csv_files)
-det <- x$detections
-
-# Une faute de frappe dans la table : un b minuscule
-meta_typo <- meta |>
-  mutate(video = str_replace(video, "SpiderBlocks1", "Spiderblocks1"))
-
-det |>
-  left_join(meta_typo, by = "video") |>
-  count(station)
-
-# ---- 5. La jointure, à la main -----------------------------------------------
-# Vidéos des détections sans ligne dans la table.
-# <Votre code ici>
-
-# Vidéos de la table sans détection.
-# <Votre code ici>
-
-# det_meta : la jointure, sans ligne ajoutée.
-# <Votre code ici>
-
-# ---- 6. La même chose avec join_metadata() -----------------------------------
-# det_seal, comparé à det_meta, puis les détections par bateau et par station.
-# <Votre code ici>
-
-# ---- 7. Le portrait du jeu (code fourni) ------------------------------------
-# Une ligne par station : ses vidéos, ses détections et ses espèces.
-det_meta |>
-  group_by(vessel, station) |>
-  summarise(
-    n_videos = n_distinct(video),
-    n_detections = n(),
-    n_species = n_distinct(species)
-  ) |>
-  ungroup()

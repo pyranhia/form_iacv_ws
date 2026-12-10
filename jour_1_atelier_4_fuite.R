@@ -58,9 +58,6 @@ naive |>
 # Tracks par nombre de côtés.
 # <Votre code ici>
 
-# Images par nombre de côtés.
-# <Votre code ici>
-
 # pct_shared_images : part des détections de test dont l'image est aussi en
 # train.
 # <Votre code ici>

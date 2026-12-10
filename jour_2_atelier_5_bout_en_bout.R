@@ -13,7 +13,20 @@
 
 library(tidyverse)
 library(testthat)
+library(here)
 library(seal)
+
+# Dossier de travail : table de métadonnées, listes, run, images écartées
+work_dir <- here("data", "bloc_5")
+# Votre export (ici, l'export FishTrack23 de secours, décompressé depuis
+# l'archive du kDrive)
+export_dir <- here("data", "fishtrack23_export")
+lists_dir <- file.path(work_dir, "lists")
+
+# Les mêmes dossiers vus par VIAME. Ici, ceux de l'instance de la répétition :
+# à remplacer par ceux de la machine VIAME, au moment de l'entraînement.
+viame_export_dir <- "/home/ubuntu/prep-robin-ifremer/data/fishtrack23_images"
+viame_lists_dir <- "/home/ubuntu/iacv_bloc5/lists"
 
 # ---- 1. Inventorier et contrôler les métadonnées ----------------------------
 # <Votre code ici>

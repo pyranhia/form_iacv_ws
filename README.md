@@ -53,9 +53,11 @@ renv::install("pyranhia/seal")
 
 Les scripts du jour 2 enregistrent des runs sur un serveur MLflow lancé sur votre poste.
 
-- Dans un terminal à part, placez-vous dans un dossier dédié, hors de ce dépôt (par exemple `Documents/mlflow_iacv`), puis lancez :
+- Dans l'onglet Terminal de RStudio, projet ouvert, créez un dossier dédié à côté du dépôt (la première fois seulement), placez-vous dedans, puis lancez le serveur :
 
 ```bash
+mkdir ../mlflow_iacv
+cd ../mlflow_iacv
 mlflow server --port 5001 --workers 1
 ```
 

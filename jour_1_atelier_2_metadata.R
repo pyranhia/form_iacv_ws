@@ -37,20 +37,17 @@ file.copy(
 # files_meta : chaque fichier avec les métadonnées de son dossier.
 # <Votre code ici>
 
-# missing_hand : une ligne par dossier et par métadonnée indispensable
-# manquante.
+# missing_hand : les dossiers à qui il manque la station ou le bateau.
 # <Votre code ici>
 
 # ---- 4. La même chose avec check_metadata() ----------------------------------
-# missing, comparé à missing_hand quel que soit l'ordre.
+# missing, puis ses dossiers comparés à ceux de missing_hand.
 # <Votre code ici>
 
 # Pour aller plus loin : une extension en majuscules.
 # <Votre code ici>
 
-# ---- 5. Ce qu'il faut corriger dans la table ---------------------------------
+# ---- 5. Ce qu'il faut corriger dans la table (code fourni) -------------------
 # Les lignes de la table sans dossier, à rapprocher de missing.
-# <Votre code ici>
-
-# Pour chaque trou : ce qu'il faut corriger dans la table.
-# <Votre code ici>
+meta |>
+  anti_join(distinct(files_meta, folder), by = "folder")

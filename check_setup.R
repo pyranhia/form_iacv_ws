@@ -211,7 +211,8 @@ if (uri == "") {
     },
     todo = paste0(
       "dans un terminal a part, se placer dans un dossier dedie ",
-      "(par exemple Documents/mlflow_iacv), lancer ",
+      "(par exemple mlflow_iacv, a cote du depot : cd ../mlflow_iacv ",
+      "depuis le Terminal du projet), lancer ",
       start_command,
       " et laisser ce terminal ouvert, puis relancer le script. ",
       "Toujours relancer le serveur depuis ce dossier : il y enregistre ",

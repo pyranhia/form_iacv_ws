@@ -62,28 +62,9 @@ split_nested <- make_split(
 )
 
 # ---- 2. L'empreinte d'un dossier ---------------------------------------------
-# Code fourni.
-# Une copie du dossier des annotations, vidée d'abord pour que le script se
-# relance
-copy_dir <- here("data", "fishtrack23_copie")
-unlink(copy_dir, recursive = TRUE)
-dir.create(copy_dir)
-file.copy(list.files(data_dir, full.names = TRUE), copy_dir, recursive = TRUE)
-
-# Même contenu ailleurs : même empreinte
+# Code fourni. La démonstration sur une copie modifiée du dossier est dans
+# les notes.
 dataset_fingerprint(data_dir)
-dataset_fingerprint(copy_dir)
-
-# Une ligne retirée d'un seul CSV de la copie : l'empreinte change
-one_csv <- list.files(
-  copy_dir,
-  pattern = "\\.csv$",
-  recursive = TRUE,
-  full.names = TRUE
-)[1]
-lines <- read_lines(one_csv)
-write_lines(lines[-length(lines)], one_csv)
-dataset_fingerprint(copy_dir)
 
 # ---- 3. Le split tel que VIAME l'a reçu --------------------------------------
 # Code fourni.

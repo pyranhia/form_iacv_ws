@@ -127,20 +127,15 @@ split_station_jpg <- split_station_cut |>
   )
 
 # ---- 6. Les listes pour viame train ------------------------------------------
-# Code fourni.
-# Les 10 espèces, comme pour les deux entraînements du bloc 4
-labels_file <- file.path(images_dir, "labels.txt")
-write_lines(sort(unique(det$species)), labels_file)
+# labels_file : les espèces de det, une par ligne.
+# <Votre code ici>
 
 # Un sous-dossier par split ; relancer le script réécrit les listes
 lists_dir <- here("data", "viame_lists")
-write_viame_lists(
-  split_station_jpg,
-  csv_paths = new_csvs,
-  labels = labels_file,
-  dir = file.path(lists_dir, "station")
-)
+# write_viame_lists() : le split tronqué, dans le sous-dossier station.
+# <Votre code ici>
 
+# Code fourni.
 list.files(file.path(lists_dir, "station"))
 
 # Les trois premières lignes de la liste de test, puis de sa vérité,

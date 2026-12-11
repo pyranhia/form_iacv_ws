@@ -25,7 +25,7 @@ lists_dir <- file.path(work_dir, "lists")
 
 # Les mêmes dossiers vus par VIAME. Ici, ceux de l'instance de la répétition :
 # à remplacer par ceux de la machine VIAME, au moment de l'entraînement.
-viame_export_dir <- "/home/ubuntu/prep-robin-ifremer/data/fishtrack23_images"
+viame_export_dir <- "/home/ubuntu/iacv/data/fishtrack23_images"
 viame_lists_dir <- "/home/ubuntu/iacv_bloc5/lists"
 
 # ---- 1. Inventorier et contrôler les métadonnées ----------------------------

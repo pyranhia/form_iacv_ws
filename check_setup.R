@@ -45,6 +45,7 @@ report(
 # Version minimale quand elle compte, NA sinon.
 required <- c(
   tidyverse = NA,
+  igraph = NA,
   withr = NA,
   mlflow = "3.10.1",
   testthat = "3.0.0",
